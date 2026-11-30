@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(src/**)",
+      "Read(tests/**)",
+      "Exec(git status)",
+      "Exec(git diff)",
+      "Exec(npm run lint)",
+      "Exec(npm test)"
+    ],
+    "ask": [
+      "Write(**)",
+      "exec"
+    ],
+    "deny": [
+      "Exec(rm)",
+      "Exec(sudo)",
+      "Write(.env*)",
+      "Write(*.lock)"
+    ]
+  }
+}
