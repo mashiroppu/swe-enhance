@@ -3,6 +3,12 @@
 SWE モデル（swe-1-6-fast）専用にチューニングした Devin CLI / Desktop 強化設定のテンプレート集。Claude 等の他モデルは使わない前提。
 必要なものをコピーして使う。
 
+## 前提条件
+
+- **Node.js のインストールが必須**。`toggle.js` と全フック（`hooks/*.js`）は Node.js で動作する。`node` コマンドが PATH に無い環境ではフックは全て失敗する（サイレントに無効化されるのではなくエラーになる）。
+  - Windows: [nodejs.org](https://nodejs.org/) から LTS 版インストーラを実行、または zip 版を展開して PATH に追加
+  - 確認: `node --version` がバージョンを返せばOK
+
 ## 構成
 
 ```
