@@ -160,7 +160,7 @@ context7（ライブラリdocs検索・キー不要）/ brave-search（要APIキ
 ## 組み合わせ例
 
 **品質重視フル構成（このプロジェクトに適用済み）**
-- `rules/AGENTS.md` + `hooks/quality-gate.js` でワークフロー強制（バグ予測・予防込み）
+- `rules/AGENTS.md` + `hooks/quality-gate.js` でワークフロー強制（バグ予測・予防込み）。コード変更タスクは計画提示→ユーザー承認まで実装禁止（Planモード相当を全セッションで強制）
 - `hooks/command-guard.js` で危険コマンドを物理ブロック
 - `hooks/stop-verify.js` で終了前にテストを実際に実行
 - `hooks/auto-check.js` + `reinject-rules.js` + `session-context.js` で編集時検証・圧縮後復元・起動時コンテキスト
