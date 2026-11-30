@@ -16,6 +16,7 @@ Devin の MCP サーバー設定。`mcp_config.example.json` をコピーして�
 | `context7` | ライブラリ・フレームワークの最新ドキュメント検索 | なし（npx のみ） |
 | `brave-search` | Web検索（Brave Search API） | `BRAVE_API_KEY`（要APIキー取得） |
 | `fetch` | URLのコンテンツ取得をMCP経由で | `uvx`（Python環境） |
+| `deepwiki` | GitHubリポジトリのドキュメントQ&A（"how does X work in repo Y"） | なし（リモートHTTP） |
 
 ## 注意
 

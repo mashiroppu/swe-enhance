@@ -11,6 +11,42 @@
       ]
     }
   ],
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/session-context.js",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SessionEnd": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/session-end.js",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostCompaction": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/reinject-rules.js",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
   "PreToolUse": [
     {
       "matcher": "exec",
@@ -23,6 +59,40 @@
       ]
     }
   ],
+  "PermissionRequest": [
+    {
+      "matcher": "exec",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/permission-gate.js",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "edit|write|notebook_edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/auto-check.js",
+          "timeout": 30
+        }
+      ]
+    },
+    {
+      "matcher": "^exec$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node .devin/hooks/exec-watch.js",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
   "Stop": [
     {
       "matcher": "",
@@ -30,7 +100,7 @@
         {
           "type": "command",
           "command": "node .devin/hooks/stop-verify.js",
-          "timeout": 10
+          "timeout": 120
         }
       ]
     }
